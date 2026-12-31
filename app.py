@@ -22,8 +22,10 @@ from flask import Flask, jsonify, render_template_string, request
 
 app = Flask(__name__)
 
+import tempfile
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "geointel_history.db")
+DB_DIR = tempfile.gettempdir() if (os.environ.get("VERCEL") or not os.access(BASE_DIR, os.W_OK)) else BASE_DIR
+DB_PATH = os.path.join(DB_DIR, "geointel_history.db")
 USER_AGENT = "GEOINTEL-LocationIntelligence/1.0 (https://127.0.0.1:5000; contact@geointel.local)"
 
 OVERPASS_ENDPOINTS = [
